@@ -201,14 +201,21 @@ Example manifest templates are provided in `data_list/`, and sample assets are p
 ## Citation
 
 ```bibtex
-@misc{jia2026panoworldgenerativespatialworld,
-      title={PanoWorld: A Generative Spatial World Model for Consistent Whole-House Panorama Synthesis},
-      author={Jinrang Jia and Zhenjia Li and Yijiang Hu and Yifeng Shi},
-      year={2026},
-      eprint={2605.17916},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2605.17916},
+@inproceedings{10.1145/3829340.3842364,
+author = {Jia, Jinrang and Li, Zhenjia and Hu, Yijiang and Shi, Yifeng},
+title = {PanoWorld: A Generative Spatial World Model for Consistent Whole-House Panorama Synthesis},
+year = {2026},
+isbn = {9798400728426},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3829340.3842364},
+doi = {10.1145/3829340.3842364},
+booktitle = {Proceedings of the SIGGRAPH Asia 2026 Conference Papers},
+articleno = {129},
+numpages = {11},
+keywords = {Panorama synthesis, 3D Gaussian Splatting, Spatial world models, Virtual tours},
+location = {Kuala Lumpur, Malaysia},
+series = {SA Conference Papers '26}
 }
 ```
 
