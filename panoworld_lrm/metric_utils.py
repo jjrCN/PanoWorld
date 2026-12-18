@@ -43,6 +43,26 @@ def normalize_depth(depth_map):
 
         return (depth_map - min_val) / denominator
 
+
+@functools.lru_cache(maxsize=4)
+def _cube_ray_lengths(side):
+    # dataset.py uses square 90-degree faces with fx = fy = cx = cy = side / 2.
+    # gsplat samples pixel centers, so the camera ray is (x, y, 1).
+    xy = (np.arange(side, dtype=np.float32) + 0.5 - side / 2) / (side / 2)
+    sq = xy * xy
+    lengths = np.sqrt(1.0 + sq[:, None] + sq[None, :])
+    lengths.setflags(write=False)
+    return lengths
+
+
+def radial_depth_face(z_depth):
+    """Convert gsplat's expected camera Z into range before cubemap stitching."""
+    height, width = z_depth.shape
+    if height != width:
+        raise ValueError("Expected a square 90-degree cubemap face")
+    return z_depth * _cube_ray_lengths(height)
+
+
 @torch.no_grad()
 def export_results(
     result: edict,
@@ -82,13 +102,19 @@ def export_results(
         faces_depth_np = []
         for i in range(v):
             img_tensor = rendered_image[batch_idx, i].detach().cpu().clamp(0, 1)
-            depth_tensor = rendered_depth[batch_idx, i].detach().cpu().clamp(0, 30)
-            depth_np = depth_tensor.permute(1, 2, 0).numpy()
+            depth_tensor = rendered_depth[batch_idx, i, 0].detach().cpu().float()
+            depth_np = radial_depth_face(depth_tensor.numpy())
+            np.clip(depth_np, 0, 30, out=depth_np)
             img_np = (img_tensor.permute(1, 2, 0).numpy() * 255).astype(np.uint8)
             faces_np.append(img_np)
-            faces_depth_np.append(depth_np)
+            faces_depth_np.append(depth_np[..., None])
 
-        if v % 6 == 0:
+        if v and v % 6 == 0:
+            # All panoramas in sample_dir share a single rendering_depth_scale.txt.
+            max_range = max(float(face.max()) for face in faces_depth_np)
+            depth_scale = int(65535 / max_range) if max_range > 0 else 1
+            with open(os.path.join(sample_dir, "rendering_depth_scale.txt"), "w", encoding="utf-8") as f:
+                f.write(str(depth_scale))
             pano_image_num = v // 6
             for i_pano in range(pano_image_num):
                 pano_height = h
@@ -97,8 +123,7 @@ def export_results(
                 faces_np_pano_depth = [faces_depth_np[i_pano*6+i] for i in range(6)]
                 panorama_np = py360convert.c2e(faces_np_pano, h=pano_height, w=pano_width, cube_format='list')
                 panorama_depth_np = py360convert.c2e(faces_np_pano_depth, h=pano_height, w=pano_width, cube_format='list')
-                depth_scale = int(65535.0 / panorama_depth_np.max() - 0.5)
-                panorama_depth_np = (panorama_depth_np*depth_scale).astype(np.uint16)
+                panorama_depth_np = np.clip(panorama_depth_np * depth_scale, 0, 65535).astype(np.uint16)
                 panorama_path = os.path.join(sample_dir, "target_rendering", inputs_view_name_list[i_pano] + ".png")
                 panorama_depth_path = os.path.join(sample_dir, "target_rendering_depth", inputs_view_name_list[i_pano] + ".png")
                 Image.fromarray(panorama_np).save(panorama_path)
@@ -108,7 +133,5 @@ def export_results(
                     "view_name": inputs_view_name_list[i_pano],
                     "render_path": panorama_path,
                 })
-                with open(os.path.join(sample_dir, "rendering_depth_scale.txt"), "w", encoding="utf-8") as f:
-                    f.write(str(depth_scale))
 
     return exported_panos

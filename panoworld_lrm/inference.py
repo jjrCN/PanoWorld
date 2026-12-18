@@ -10,9 +10,11 @@ from torch.utils.data import DataLoader
 from PIL import Image
 from skimage.metrics import structural_similarity
 
-from .metric_utils import export_results
+from .metric_utils import export_results, radial_depth_face
 from .setup import init_config
 from .utils import export_ply_forviewer, prepare_viewer
+
+DEPTH_OCCLUSION_TOLERANCE_M = 0.10
 
 AMP_DTYPE_MAPPING = {
     "fp16": torch.float16,
@@ -149,9 +151,9 @@ def render_result_panos(result):
         img_np = (img_tensor.permute(1, 2, 0).numpy() * 255).astype(np.uint8)
         image_faces_np.append(img_np)
 
-        depth_tensor = rendered_depth[0, face_idx].detach().cpu().float()
-        depth_np = depth_tensor.permute(1, 2, 0).numpy()
-        depth_faces_np.append(depth_np)
+        depth_tensor = rendered_depth[0, face_idx, 0].detach().cpu().float()
+        depth_np = radial_depth_face(depth_tensor.numpy())
+        depth_faces_np.append(depth_np[..., None])
 
     for pano_idx in range(pano_count):
         image_faces = [image_faces_np[pano_idx * 6 + face_idx] for face_idx in range(6)]
@@ -305,7 +307,12 @@ def save_masked_lrm_pano(result, target_dir_name, lrm_path, lrm_mask_path):
             )
         ).astype(np.float32)
 
-    mask = place_valid_mask & np.isfinite(predicted_depth) & ((predicted_depth - place_depth) > 0.3)
+    # Both depths are now distances along the panorama ray, in meters.
+    mask = (
+        place_valid_mask
+        & np.isfinite(predicted_depth)
+        & (predicted_depth > place_depth + DEPTH_OCCLUSION_TOLERANCE_M)
+    )
     if mask.shape != lrm_image.shape[:2]:
         mask = np.array(
             Image.fromarray(mask.astype(np.uint8) * 255).resize(
