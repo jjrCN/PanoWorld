@@ -51,7 +51,28 @@ The whole repository uses one environment for PanoWorld-LRM and the 2D Generator
 
 ## Checkpoints
 
-Download released checkpoints from [JiaJinrang/PanoWorld](https://huggingface.co/JiaJinrang/PanoWorld/tree/main) and place them under `model_ckpt/` or override the paths in YAML configs.
+From the repository root, download all released checkpoints from [JiaJinrang/PanoWorld](https://huggingface.co/JiaJinrang/PanoWorld) into `model_ckpt/` (about 68.7 GB for a fresh install):
+
+```bash
+bash scripts/download_weights.sh
+```
+
+To save disk space, choose **one** of these alternatives instead:
+
+| Use case | Command | Fresh download |
+| --- | --- | ---: |
+| LRM inference at 1024x512 | `bash scripts/download_weights.sh lrm-1024` | 5.0 GB |
+| LRM inference at 2048x1024 | `bash scripts/download_weights.sh lrm-2048` | 5.0 GB |
+| Both LRM resolutions | `bash scripts/download_weights.sh lrm` | 10.0 GB |
+| 2D Generator LoRA training (Qwen base only) | `bash scripts/download_weights.sh base` | 57.7 GB |
+| 2D Generator inference (Qwen + both LoRAs) | `bash scripts/download_weights.sh generator` | 58.8 GB |
+| Default multi-node inference (2048x1024 LRM + generator) | `bash scripts/download_weights.sh full` | 63.7 GB |
+
+**For 2D and full inference**, also run [Control Model Preparation](#control-model-preparation) once. Third-party control models are separate from these checkpoints.
+
+Add `--dry-run` to preview missing files, or `--verify` to check the SHA-256 of existing LFS weights. New LFS weights are verified automatically. Re-run the same command after an interruption. Matching-size files and symlinks are reused, never overwritten. For Windows or a Python-only setup, use `python scripts/download_weights.py` with the same arguments.
+
+The downloader reads the [release manifest](https://huggingface.co/JiaJinrang/PanoWorld/blob/main/config.json). It is optional: training and inference do not call it. Manual downloads, symlinks and custom YAML paths still work.
 
 | Component | Default Path |
 | --- | --- |
@@ -60,8 +81,6 @@ Download released checkpoints from [JiaJinrang/PanoWorld](https://huggingface.co
 | Qwen-Image-Edit-2509 base model | `model_ckpt/Qwen-Image-Edit-2509` |
 | PanoWorld 2D Generator LoRA | `model_ckpt/pytorch_lora_weights.safetensors` |
 | Qwen-Image-Lightning LoRA | `model_ckpt/Qwen-Image-Lightning-4steps-V2.0-bf16.safetensors` |
-
-All default configs use these relative paths. Users only need to place the files under `model_ckpt/` or create symlinks with the same names.
 
 ## One-Command Scripts
 
