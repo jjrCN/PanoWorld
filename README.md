@@ -215,7 +215,7 @@ We report inference memory and runtime on a single NVIDIA H200 GPU, averaged ove
 | Data | Usage | Official Data Download Link | PanoWorld Deal Data |
 | --- | --- | --- | --- |
 | 3D-FRONT | LRM and 2D Generator training | [Download](https://tianchi.aliyun.com/dataset/65347) | [Hugging Face Dataset](https://huggingface.co/datasets/JiaJinrang/PanoWorld/tree/main/training_data/3D-FRONT) |
-| RealSee3D | LRM training/evaluation | [Download](https://github.com/realsee-developer/RealSee3D) | Coming soon (training) |
+| RealSee3D | LRM training/evaluation | [Download](https://github.com/realsee-developer/RealSee3D) | — |
 | PanoWorld evaluation assets | LRM evaluation examples | — | [Hugging Face Dataset](https://huggingface.co/datasets/JiaJinrang/PanoWorld) |
 
 Example manifest templates are provided in `data_list/`, and sample assets are provided in `examples/`.
