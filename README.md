@@ -18,13 +18,12 @@
 
 ## News
 
-> **[PanoWorld 2.0 is out! ↗](https://jjrcn.github.io/PanoWorld-2.0/)** · `2026-12-16`
+> `2026-12-16`: **[PanoWorld 2.0 is out! ↗](https://jjrcn.github.io/PanoWorld-2.0/)**
 >
 > PanoWorld 2.0 closes the **reconstruction → generation → reconstruction** loop. **PanoWorld-Inverse** improves 3D scene understanding and reconstruction by jointly recovering renderable 3D Gaussians and explicit scene structure from sparse panoramas.
 
-- **[Panova 1.0 is now available! ↗](https://fyting.github.io/Panova-1.0/)** Our panorama foundation model generates 360° images at **native 8K resolution**.
-- **PanoWorld++ is in development.** We’re using Panova to improve PanoWorld’s panorama generator. Stay tuned!
-- `Coming soon`: Processed RealSee3D training data.
+- `2026-12-16`: **[Panova 1.0](https://fyting.github.io/Panova-1.0/) is out!** Our panorama foundation model supports **native 8K generation**. The [inference code](https://github.com/fyting/Panova) is **now open source**.
+- `2026-12-21`: **PanoWorld++ is in development.** We’re using Panova to improve PanoWorld’s panorama generator. Stay tuned!
 - `2026-12-21`: Released the [processed 3D-FRONT training data](https://huggingface.co/datasets/JiaJinrang/PanoWorld/tree/main/training_data/3D-FRONT) for PanoWorld-LRM and the 2D Generator on Hugging Face.
 - `2026-08-04`: Released the PanoWorld-v1.0 codebase, including PanoWorld-LRM training/inference, PanoWorld 2D Generator LoRA training/inference, and end-to-end progressive PanoWorld inference.
 - `2026-08-04`: Added one-command scripts, a unified environment, demo manifests under `data_list/`, sample assets under `examples/`, and a lightweight WebGL panorama viewer.
