@@ -16,6 +16,31 @@
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache%202.0-blue.svg"></a>
 </p>
 
+## News
+
+> **[PanoWorld 2.0 is out! ↗](https://jjrcn.github.io/PanoWorld-2.0/)** · `2026-12-16`
+>
+> PanoWorld 2.0 closes the **reconstruction → generation → reconstruction** loop. **PanoWorld-Inverse** improves 3D scene understanding and reconstruction by jointly recovering renderable 3D Gaussians and explicit scene structure from sparse panoramas.
+
+- **[Panova 1.0 is now available! ↗](https://fyting.github.io/Panova-1.0/)** Our panorama foundation model generates 360° images at **native 8K resolution**.
+- **PanoWorld++ is in development.** We’re using Panova to improve PanoWorld’s panorama generator. Stay tuned!
+- `Coming soon`: Processed RealSee3D training data.
+- `2026-12-21`: Released the [processed 3D-FRONT training data](https://huggingface.co/datasets/JiaJinrang/PanoWorld/tree/main/training_data/3D-FRONT) for PanoWorld-LRM and the 2D Generator on Hugging Face.
+
+<details>
+<summary>Earlier updates</summary>
+
+- `2026-08-04`: Released the PanoWorld-v1.0 codebase, including PanoWorld-LRM training/inference, PanoWorld 2D Generator LoRA training/inference, and end-to-end progressive PanoWorld inference.
+- `2026-08-04`: Added one-command scripts, a unified environment, demo manifests under `data_list/`, sample assets under `examples/`, and a lightweight WebGL panorama viewer.
+- `2026-08-04`: Released the PanoWorld 2D Generator LoRA checkpoint on Hugging Face under `model_ckpt/pytorch_lora_weights.safetensors`.
+- `2026-07-20`: PanoWorld has been **conditionally accepted as a Conference Paper to SIGGRAPH Asia 2026**. 🎉🎉🎉
+- `2026-05-25`: Open-sourced the PanoWorld-LRM inference code, `1024x512` and `2048x1024` checkpoints, and RealSee3D evaluation data.
+- `2026-05-19`: Paper released and project page launched.
+
+</details>
+
+## Overview
+
 PanoWorld generates consistent whole-house 360-degree panoramas from floorplan-guided viewpoints and a style reference. The pipeline couples high-fidelity 2D panorama generation with an explicit renderable 3DGS memory state reconstructed by PanoWorld-LRM.
 
 <p align="center">
@@ -28,18 +53,6 @@ PanoWorld generates consistent whole-house 360-degree panoramas from floorplan-g
 - **PanoWorld-LRM training**: DDP training code with image, perceptual, opacity, and position-depth supervision.
 - **PanoWorld 2D Generator training/inference**: LoRA training and native Diffusers inference based on Qwen-Image-Edit.
 - **Full PanoWorld inference**: progressive multi-node generation using LRM renders plus the 2D Generator in one Python pipeline.
-
-## News
-
-- `Coming soon`: Processed RealSee3D training data.
-- `2026-12-21`: Released the [processed 3D-FRONT training data](https://huggingface.co/datasets/JiaJinrang/PanoWorld/tree/main/training_data/3D-FRONT) for PanoWorld-LRM and the 2D Generator on Hugging Face.
-- `2026-12-16`: **PanoWorld 2.0 is out!** It closes the **reconstruction → generation → reconstruction** loop. Its new **PanoWorld-Inverse** model brings stronger 3D scene understanding and reconstruction, recovering both renderable 3D Gaussians and explicit scene structure from sparse panoramas. [Explore PanoWorld 2.0 →](https://jjrcn.github.io/PanoWorld-2.0/)
-- `2026-08-04`: Released the PanoWorld-v1.0 codebase, including PanoWorld-LRM training/inference, PanoWorld 2D Generator LoRA training/inference, and end-to-end progressive PanoWorld inference.
-- `2026-08-04`: Added one-command scripts, a unified environment, demo manifests under `data_list/`, sample assets under `examples/`, and a lightweight WebGL panorama viewer.
-- `2026-08-04`: Released the PanoWorld 2D Generator LoRA checkpoint on Hugging Face under `model_ckpt/pytorch_lora_weights.safetensors`.
-- `2026-07-20`: PanoWorld has been **conditionally accepted as a Conference Paper to SIGGRAPH Asia 2026**. 🎉🎉🎉
-- `2026-05-25`: Open-sourced the PanoWorld-LRM inference code, `1024x512` and `2048x1024` checkpoints, and RealSee3D evaluation data.
-- `2026-05-19`: Paper released and project page launched.
 
 ## Installation
 
