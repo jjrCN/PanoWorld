@@ -33,6 +33,7 @@ PanoWorld generates consistent whole-house 360-degree panoramas from floorplan-g
 
 - `Coming soon`: Processed RealSee3D training data.
 - `2026-12-21`: Released the [processed 3D-FRONT training data](https://huggingface.co/datasets/JiaJinrang/PanoWorld/tree/main/training_data/3D-FRONT) for PanoWorld-LRM and the 2D Generator on Hugging Face.
+- `2026-12-16`: **PanoWorld 2.0 is out!** It closes the **reconstruction → generation → reconstruction** loop. Its new **PanoWorld-Inverse** model brings stronger 3D scene understanding and reconstruction, recovering both renderable 3D Gaussians and explicit scene structure from sparse panoramas. [Explore PanoWorld 2.0 →](https://jjrcn.github.io/PanoWorld-2.0/)
 - `2026-08-04`: Released the PanoWorld-v1.0 codebase, including PanoWorld-LRM training/inference, PanoWorld 2D Generator LoRA training/inference, and end-to-end progressive PanoWorld inference.
 - `2026-08-04`: Added one-command scripts, a unified environment, demo manifests under `data_list/`, sample assets under `examples/`, and a lightweight WebGL panorama viewer.
 - `2026-08-04`: Released the PanoWorld 2D Generator LoRA checkpoint on Hugging Face under `model_ckpt/pytorch_lora_weights.safetensors`.
